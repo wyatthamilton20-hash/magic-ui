@@ -1,36 +1,104 @@
 ---
 name: magic-ui
-description: Master design skill for anything dashboard related (dashboards, consoles, ops and map views, CRM and admin UIs, KPI pages) and for slide decks in the same look (pitches, reviews, readouts via the Slides artifact type), in the Kargul Studio visual language from the MIT kargulstudio/sales-crm reference. Use when designing, building, restyling, decluttering or reviewing any dashboard, in React + Tailwind v4 or as a single HTML file or Claude artifact. Covers copy rules (fewer words, show exceptions), page anatomy, map-first floating-card and table-first layouts, fit-to-one-screen with no scrolling, KPI tiles, the sidebar shell, header tabs, dense tables, outline grids, filter menus, tags and badges, segment bars, sparklines, a cmd-K palette, overlays and motion, pill buttons with layered shadows, a measured fit audit, and process-mapping patterns (handoff map, three-state ownership, gaps panel, knowledge pages, hierarchy switcher). Ships light and dark tokens with WCAG contrast, plus a framework-free CSS version.
+description: The default first-pass design skill for any UI. Use it whenever Claude designs, builds, restyles, declutters or reviews a screen, page or deck and the project has no design system of its own: dashboards, consoles, ops and map views, CRM and admin UIs, list and detail pages, forms, create dialogs, settings, onboarding, empty and error states, landing and marketing pages, docs pages, Claude artifacts, and slide decks (via the Slides artifact type). Starts with hard always/never rules and a ship check, then the Kargul Studio visual language from the MIT kargulstudio/sales-crm reference. Covers copy rules (fewer words, show exceptions, buttons name the result), page anatomy, map-first, table-first and list-with-up-next layouts, fit-to-one-screen, KPI tiles, sidebar shell, dense tables, filter menus, tags and status pills, tick meters, sparklines, cmd-K palette, act-in-place drawers, create dialogs, report drawers, motion, and a measured fit and contrast audit. Works in React + Tailwind v4 or as one plain HTML file. Ships light and dark tokens with WCAG contrast.
 ---
 
 # Magic UI
 
-A quiet, dense, near-monochrome work surface. One indigo CTA per view, color reserved for data
-(tags, segment bars, sparklines, status dots), hierarchy from six grey text steps instead of size.
+A quiet, dense, near-monochrome work surface. One indigo (or ink) CTA per view, color reserved for data
+(tags, meters, charts, status dots), hierarchy from six grey text steps instead of size.
 Everything is 12–16px, 30px controls, 42px rows, pill buttons, 8–12px radii, power3 easing.
 
-Reference: `kargulstudio/sales-crm` (Next 16, Tailwind 4, radix-ui, cmdk, motion; dark only).
-This skill makes it portable: no Next APIs, tokens in light + dark, Base UI mappings, and a plain-CSS
-version for single-file pages. **For any dashboard, read `references/dashboards.md` first**: it holds the
-copy rules, layouts, fit-to-screen recipe and verification that sit on top of the components.
+This is the first-pass skill: read **Hard rules** below on every job, pick the mode, then open only the
+reference file the mode names. Project rules (its own AGENTS/CLAUDE/design docs, brand palette) win where
+they conflict.
+
+## Hard rules
+
+These hold in every mode. If a later section or a reference image seems to disagree, these win.
+
+### Always
+
+1. **Start from the next action.** Before layout, write the title and the one sentence the screen must make
+   true: `2 sends scheduled · New Year draft waiting on you`. Build the screen to serve that sentence.
+2. **One filled button per view.** Indigo `#4124fb`, or ink (near-black) when the accent is busy as a data color.
+   It names its result with a number or target: `Send to 17,980`, `Refund $92.00 to Visa`, `Apply to step 2`.
+3. **One accent, used for data and selection only.** Meters, charts, the selected ring, the current item. Chrome
+   (sidebar, headers, nav counts, icons) stays grey.
+4. **Hierarchy from grey and weight, not size.** Text is 12/13/14/16, titles 20–24, weights 400/500/600.
+   Numbers are the one exception: KPI values 30px/500 with a muted unit.
+5. **Numbers are tabular.** `tabular-nums`, right-aligned in tables, units and denominators muted
+   (`4.6 days`, `31/50`). Money gets a muted `$`.
+6. **Rows hold two lines at most.** Title, then one meta line (`Sent to 17,960 · Wed, Dec 9`). IDs,
+   coordinates and long timestamps move to the detail view.
+7. **Status weight follows urgency.** Needs-you is the one loud pill (ink fill). Waiting is amber, late is red,
+   scheduled is a blue tint, settled is a quiet grey pill with no dot.
+8. **Act in place.** Row click opens a floating drawer or popover over the list. After the action, update the row
+   where it is and show a toast with `Undo`.
+9. **Pills and concentric radii.** Buttons, tags and pills are fully round. Cards 12px, dialogs and popovers 16px,
+   drawers 20px. Each child steps one radius down.
+10. **Density constants.** Controls 30px, table rows 42px, gutters 16px, one gutter held across every panel.
+11. **Specific, plausible copy and data.** Named things, real dates and amounts, fictional companies. Unknown
+    figures are `[__]` and listed in the reply. Never present made-up numbers as real.
+12. **Design every state.** Empty, loading, error, longest string and full list, not only the happy path.
+13. **Real elements.** `button`, `a`, `label` + `input`, `aria-label` on icon-only buttons, a visible focus ring,
+    `role="meter"` with values on meters. Color is never the only signal: a pill always carries its word.
+14. **Both themes from tokens.** No raw hex in components. Body text ≥ 4.5:1, large text and UI parts ≥ 3:1.
+15. **Check the sizes.** 320px (stacks, sheets), 1024×768, 1440×900. Consoles and dashboards fit one screen.
+
+### Never
+
+1. Gradients, glows, glassmorphism, neon, heavy drop shadows, 3D or skeuomorphic chrome.
+2. Emoji in UI, greetings (`Welcome back, Alex 👋`), exclamation marks, marketing voice inside the product.
+3. Icon-in-a-colored-square KPI tiles, gauges, donuts or pies over 3 slices, chart captions.
+4. A delta under every number (`↑ 12.5% from last month`). Sub-lines only for exceptions.
+5. Rainbow badges, or hue in chrome: colored nav icons, colored count badges in the sidebar, tinted headers.
+6. `Submit`, `Confirm`, `Save`, `OK` or `Continue` on a primary when a result can be named.
+7. Two filled buttons in one view, outlined buttons for depth, a button row of 4+ equal choices.
+8. An `Are you sure?` modal when Undo is possible.
+9. Placeholder-as-label, helper text that explains the form, more than one helper line per field.
+10. `—`, `n/a`, `None` or `0` fillers in cells that have no value. Leave them blank.
+11. `transition-all`, bouncy or springy popups, staggered row entrances, parallax, autoplay carousels.
+12. Centered, hero-sized headings inside an app, or text above 24px other than KPI numbers.
+13. Lorem ipsum, `John Doe`, `Acme Inc`, `$1,234.56` on every row, or stock-photo people.
+14. Code, icons, fonts or images copied from paid or restricted UI kits. Take the idea, write it fresh.
+15. Text that clips without a fade, or a label that truncates before its value.
+
+### Ship check
+
+Answer each before you hand it over. Any "no" goes back.
+
+- In 3 seconds, can a stranger tell what needs doing and where to click?
+- Exactly one filled button in each view?
+- Zero hue outside data, selection and status?
+- Every primary names its result?
+- Console words outside tables ≤ 40 (`fitAudit().words`)?
+- Light and dark both checked, contrast measured after any token change?
+- Tab order works, focus ring shows, 320px stacks cleanly?
+- Empty and error states exist?
 
 ## Pick the mode first
 
 | The ask | Mode | Read |
 |---|---|---|
-| dashboard, console, admin, CRM, ops/map view, KPI page, a screen in an app | Dashboard (default) | `references/dashboards.md`, then components/tokens as needed |
+| dashboard, console, admin, CRM, ops/map view, KPI page | Dashboard (default) | `references/dashboards.md`, then components/tokens as needed |
+| list + detail page, create dialog, form, settings, onboarding, auth, empty/error state, mobile screen | App screen | `references/screens.md`, plus dashboards.md §1 copy rules |
+| landing page, marketing site, pricing, waitlist, product page | Page | `references/pages.md` |
 | deck, slides, pitch, review, readout, one slide | Slides | `references/slides.md` + `assets/magic-deck.css` |
-| About tab, docs page, long read inside a dashboard | Document | dashboards.md §2 (About) |
+| About tab, docs page, long read | Document | `references/pages.md` §5 and dashboards.md §2 (About) |
 
-All modes share one palette, one type pair (Inter + IBM Plex Mono), the noise budget and `references/sources.md`.
-Never mix modes in one file: a deck does not embed dashboard chrome, a dashboard does not use slide sizes.
+All modes share one palette, one type pair (Inter + IBM Plex Mono), the hard rules, the noise budget and
+`references/sources.md`. Never mix modes in one file: a deck does not embed dashboard chrome, a dashboard does
+not use slide sizes, a landing page does not borrow console density.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `references/dashboards.md` | dashboard playbook: copy rules, page anatomy, map-first / table-first / process layouts, handoff map (§3h), three-state ownership (§3c), gaps panel (§3i), knowledge pages, hierarchy switcher, generated header sentence, sensitive subjects (§8), fit one screen, KPI tile, verification, single-file and artifact notes |
-| `references/sources.md` | the 8-reference pass (2026-11): what each reference gave and where it lives; Process Atlas applied example; pulling references from X; read before inventing a new pattern |
+| `references/screens.md` | app screens outside dashboards: list with up-next strip, create dialog, report drawer, forms, settings, empty/loading/error states, onboarding and auth, mobile |
+| `references/pages.md` | landing, pricing, waitlist and docs pages: section order, hero, proof, copy rules, what never ships |
+| `references/sources.md` | the reference passes (2026-11): what each reference gave and where it lives; Process Atlas applied example; pulling references from X; read before inventing a new pattern |
 | `references/slides.md` | slides mode: where decks go (Slides artifact type), 25-word slide budget, 5-size type scale, 11 slide kinds, motion, checks |
 | `assets/magic-deck.css` | publish as `project/deck.css` in a Slides artifact: tokens, type scale, index, hero number, KPI strip, cards, pills, table, meters, footer, rise motion |
 | `references/tokens.md` | every color token light↔dark with contrast ratios, tag tones, radii, spacing, shadows, easings, type scale, fonts, install steps |

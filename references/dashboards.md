@@ -241,6 +241,11 @@ Right rail (320px; under the content below 1080px) that turns missing data into 
   `navigator.clipboard.writeText`; fallback selects a hidden `<textarea>` and `execCommand('copy')`. Label flips to `✓ Copied` ~1.5s.
 - Empty: one sentence, `Nothing missing.`
 
+### 3j. List with an "Up next" strip (campaigns R9)
+
+Lifecycle lists (campaigns, posts, releases, invoices) put the next three items in a strip of cards above the full
+table. Recipe, create dialog and report drawer: screens.md §1–§3.
+
 ## 4. Fit one screen (no page scroll)
 
 Required for consoles and ops views at 1024×768 through 2560×1440. Documents (About) scroll normally.
