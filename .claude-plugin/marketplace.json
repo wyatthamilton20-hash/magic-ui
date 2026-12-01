@@ -1,0 +1,11 @@
+{
+  "name": "magic-ui",
+  "owner": { "name": "wyatthamilton20-hash" },
+  "plugins": [
+    {
+      "name": "magic-ui",
+      "source": "./",
+      "description": "First-pass design skill for any UI: hard rules, ship check, dashboards, app screens, pages and decks."
+    }
+  ]
+}

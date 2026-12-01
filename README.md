@@ -111,7 +111,17 @@ Every job starts with 15 always-rules, 15 never-rules and an 8-question ship che
 
 ## Install
 
-Personal (all projects):
+**Recommended: as a plugin** (Claude Code 2.1.275 or later). Run once on each computer:
+
+```
+/plugin install magic-ui --marketplace wyatthamilton20-hash/magic-ui
+```
+
+On older versions: `/plugin marketplace add wyatthamilton20-hash/magic-ui`, then `/plugin install magic-ui@magic-ui`.
+Updates arrive through `/plugin marketplace update magic-ui`, or automatically if you turn on auto-update for
+the marketplace in `/plugin`.
+
+**Or clone it as a plain skill.** Personal (all projects):
 
 ```bash
 git clone https://github.com/wyatthamilton20-hash/magic-ui ~/.claude/skills/magic-ui
@@ -133,9 +143,7 @@ Restart Claude Code. The skill loads when you ask Claude to design or build a sc
 
 ## Update
 
-```bash
-git -C ~/.claude/skills/magic-ui pull
-```
+Plugin: `/plugin marketplace update magic-ui`. Clone: `git -C ~/.claude/skills/magic-ui pull`.
 
 ## Try the showcase
 
