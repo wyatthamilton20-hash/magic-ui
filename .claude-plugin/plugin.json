@@ -1,0 +1,11 @@
+{
+  "name": "magic-ui",
+  "version": "1.1.0",
+  "description": "First-pass design skill for any UI: hard always/never rules, a ship check, and the Magic visual language for dashboards, app screens, forms, landing pages and decks.",
+  "author": { "name": "wyatthamilton20-hash" },
+  "homepage": "https://github.com/wyatthamilton20-hash/magic-ui",
+  "repository": "https://github.com/wyatthamilton20-hash/magic-ui",
+  "license": "MIT",
+  "keywords": ["design", "ui", "dashboard", "tailwind", "skill"],
+  "skills": "./"
+}
