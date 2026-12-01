@@ -1,6 +1,6 @@
 # magic-ui
 
-**A Claude Code skill that makes Claude build dashboards that tell you what to do next.**
+**A Claude Code skill for the first pass at any UI: dashboards, app screens, forms, landing pages and decks. Hard rules first, so the first draft already looks right.**
 
 Quiet, dense, near-monochrome screens. One accent color. Big numbers, small labels, and a single sentence that tells you where to act. Light and dark themes with measured WCAG contrast. Works with React + Tailwind v4, or as one plain HTML file.
 
@@ -58,11 +58,44 @@ All data on these screens is made up. "Harbor & Pine" is a fictional event-renta
 | "Refund method" dropdown + 5–10 day warning | Two cards that state the result: **Back by Dec 2** or **Today, +10%** |
 | **Submit** | **Refund $92.00 to Visa** |
 
+### 3. Campaigns list, create dialog, report drawer
+
+Built from the rules alone, after a campaigns screen the owner picked as a reference ([R9](references/sources.md)).
+Ideas only, no code from the original kit.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/after-campaigns-dark.png">
+  <img alt="Campaigns page: an Up next strip of three cards, then a table with tick meters for open rate" src="docs/img/after-campaigns.png">
+</picture>
+
+| Create dialog | Report drawer |
+|---|---|
+| ![New campaign dialog with type cards, recipient count, exclusions and a cost line](docs/img/after-campaigns-new.png) | ![Floating report drawer over the dimmed list, with stat tiles, a 48-hour chart and top links](docs/img/after-campaigns-report.png) |
+
+| Reference did | Magic does |
+|---|---|
+| `—` in every empty metric cell | Blank cells |
+| Orange count badge in the sidebar | Grey mono count. Hue is for data |
+| Green "Sent" on every finished row | Quiet grey "Sent". The one loud pill is the draft that needs a date |
+| Two-fact helper under the name field | One: `Subscribers see the subject` |
+
+## Hard rules
+
+Every job starts with 15 always-rules, 15 never-rules and an 8-question ship check at the top of
+[`SKILL.md`](SKILL.md#hard-rules). A few:
+
+- One filled button per view, and it names its result: `Send to 17,980`, not `Submit`
+- One accent, for data and selection only. Chrome stays grey
+- Hierarchy from grey and weight, not font size
+- No gradients, glows, emoji, greetings, gauges or `Are you sure?` modals
+
 ## What the skill contains
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | Entry point. Tells Claude which file to read for which task |
+| `SKILL.md` | Entry point: hard rules, ship check, and which file to read for which task |
+| `references/screens.md` | List pages, create dialogs, report drawers, forms, settings, empty and error states, phones |
+| `references/pages.md` | Landing, pricing, waitlist and docs pages |
 | `references/dashboards.md` | Copy rules, page anatomy, layouts, fit-to-one-screen recipe, checks |
 | `references/components.md` | Class recipes for tiles, tables, pills, drawers, filter menus, cmd-K |
 | `references/tokens.md` | Light and dark tokens with contrast ratios |
@@ -96,7 +129,7 @@ Or with the skills CLI:
 npx skills add wyatthamilton20-hash/magic-ui
 ```
 
-Restart Claude Code. The skill loads when you ask for a dashboard, console, admin UI or deck. You can also type `/magic-ui`.
+Restart Claude Code. The skill loads when you ask Claude to design or build a screen, page, dashboard or deck. You can also type `/magic-ui`.
 
 ## Update
 
@@ -106,7 +139,7 @@ git -C ~/.claude/skills/magic-ui pull
 
 ## Try the showcase
 
-Open `docs/showcase/after-dashboard.html` in a browser. Add `#dark` to the URL for the dark theme.
+Open `docs/showcase/after-dashboard.html` or `after-campaigns.html` in a browser. Add `#dark` to the URL for the dark theme. The campaigns page also takes `#new` (create dialog) and `#report` (report drawer).
 
 ## Credits and license
 
