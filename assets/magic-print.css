@@ -1,0 +1,86 @@
+/* magic-print.css: one-page report memo (references/print.md). Load after magic-plain.css. Light only.
+   Spacing scale (pt): 2 · 4 · 6 · 12 · 18. Every vertical gap uses one of these. Rows have fixed heights,
+   single-line cells end in an ellipsis, multi-line cells are clamped, so any text keeps the grid. */
+@page{size:Letter;margin:0}
+:root{--p1:2pt;--p2:4pt;--p3:6pt;--p4:12pt;--p5:18pt;--gutter:1.1in;--row:20pt;--row2:30pt}
+html,body{background:#fff}
+body{margin:0;font:10pt/1.4 var(--font-sans);color:var(--foreground);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;padding:.5in .65in;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+.page *{min-width:0}
+.page>*{flex-shrink:0} /* never let the page squeeze a block: overflow must show up in the fit check, not as cut text */
+
+/* masthead + action title */
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:var(--p4);padding-bottom:var(--p3);border-bottom:.75pt solid var(--foreground);
+  font:500 7.5pt/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground);white-space:nowrap}
+.mast b{color:var(--foreground);font-weight:600}
+.title{font:600 17pt/1.2 var(--font-sans);letter-spacing:-.015em;margin:var(--p4) 0 0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+
+/* numbered sections: 1.5pt ink rule, label gutter left, content right; gutter text top-aligns with the first header row */
+.sec{display:grid;grid-template-columns:var(--gutter) 1fr;column-gap:var(--p4);margin-top:var(--p5);padding-top:var(--p3);border-top:1.5pt solid var(--foreground)}
+.sh{display:flex;flex-direction:column;gap:var(--p1)}
+.sh .no{font:600 18pt/1 var(--font-sans);letter-spacing:-.02em}
+.sh .nm{font:600 10pt/1.2 var(--font-sans);margin-top:var(--p2)}
+.sh .sc{font:400 7.5pt/1.35 var(--font-sans);color:var(--subtle)}
+.sb{min-width:0}
+
+/* shared table rules */
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th{font:500 7.5pt/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--subtle);text-align:left;
+  padding:0 0 var(--p2);border-bottom:.5pt solid var(--line-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td{border-bottom:.5pt solid var(--border);vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n{text-align:right}.r{text-align:right}.c{color:var(--muted-foreground)}
+.good{color:var(--trend)}.bad{color:var(--danger)}
+
+/* 01 scorecard: $ group left, jobs group right; value over change, this week over its bullet graph */
+table.score{font-size:9.5pt}
+table.score tr.grp th{font-weight:600;color:var(--foreground);padding-bottom:var(--p2);border-bottom:0}
+table.score th.first,table.score td.first{padding-left:var(--p4)}
+table.score th:nth-child(5),table.score td:nth-child(5){border-left:.5pt solid var(--line-strong)}
+table.score tr.grp th:nth-child(3){border-left:.5pt solid var(--line-strong)}
+table.score th:first-child{width:.8in}
+table.score td{height:var(--row2);padding:var(--p2) 0 var(--p2) var(--p3)}
+table.score td.lab{font-weight:600;padding-left:0}
+table.score td.n b{display:block;font-weight:600;line-height:1.15}
+table.score td.n i{display:block;font-style:normal;font-size:7.5pt;line-height:1.2;margin-top:var(--p1);min-height:9pt}
+table.score td.n{line-height:1.15}
+/* bullet graph (Few): grey last-year bar behind, ink this-week bar, tick for the 4-wk average */
+.bg{position:relative;height:7pt;width:100%;margin-top:var(--p1)}
+.bg .py{position:absolute;left:0;top:1pt;height:5pt;background:var(--line-strong)}
+.bg .ac{position:absolute;left:0;top:2.5pt;height:2pt;background:var(--foreground)}
+.bg .avg{position:absolute;top:0;height:7pt;width:1.25pt;margin-left:-.6pt;background:color-mix(in srgb,var(--foreground) 75%,transparent)}
+
+/* 02 jobs: one line per row */
+table.jobs{font-size:9pt}
+table.jobs td{height:var(--row);padding:var(--p2) 0;padding-right:var(--p3)}
+table.jobs th{padding-right:var(--p3)}
+table.jobs td:last-child,table.jobs th:last-child{padding-right:0}
+table.jobs td.k{font:500 7.5pt var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--subtle)}
+.facts{display:flex;flex-wrap:wrap;gap:var(--p1) var(--p4);margin-top:var(--p3);font-size:8.5pt;line-height:1.3;color:var(--muted-foreground)}
+.facts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.facts b{color:var(--foreground)}
+
+/* 03 findings: two columns, each cell clamped to 3 lines (.clamp) */
+table.find{font-size:9pt}
+table.find td{padding:var(--p3) var(--p4) var(--p3) 0;vertical-align:top;white-space:normal;line-height:1.35}
+table.find td:last-child{padding-right:0}
+
+.foot{margin-top:auto;padding-top:var(--p3);border-top:.5pt solid var(--line-strong);font-size:7.5pt;line-height:1.3;color:var(--subtle);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.score th:nth-child(4),table.score td:nth-child(4){padding-right:var(--p4)}
+table.score tr.grp th:nth-child(2){padding-right:var(--p4)}
+/* jobs: name line and an optional flag line, each one line with an ellipsis */
+table.jobs td.t .one,table.jobs td.t .flag{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.jobs td.t .flag{font-size:7.5pt;line-height:1.2}
+/* findings: at most 3 lines per cell */
+table.find .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* week strip: one cell per week, value over a bar; this week in ink, earlier weeks grey (IBCS) */
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--p4);margin-bottom:var(--p4)}
+.weeks .wk{display:flex;flex-direction:column;gap:var(--p1);min-width:0}
+.weeks .d{font:500 7.5pt/1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeks .v{font-size:9.5pt;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.weeks .v .c{font-size:7.5pt}
+.weeks .bar{display:block;height:4pt;background:var(--border)}
+.weeks .bar span{display:block;height:100%;background:var(--line-strong)}
+.weeks .now .bar span{background:var(--foreground)}
+table.jobs.lost tr.rest td{color:var(--muted-foreground)}

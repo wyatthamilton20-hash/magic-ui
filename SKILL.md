@@ -85,6 +85,7 @@ Answer each before you hand it over. Any "no" goes back.
 | list + detail page, create dialog, form, settings, onboarding, auth, empty/error state, mobile screen | App screen | `references/screens.md`, plus dashboards.md §1 copy rules |
 | landing page, marketing site, pricing, waitlist, product page | Page | `references/pages.md` |
 | deck, slides, pitch, review, readout, one slide | Slides | `references/slides.md` + `assets/magic-deck.css` |
+| PDF report, one-pager, memo, weekly summary on paper | Print | `references/print.md` + `assets/magic-print.css` (after `magic-plain.css`) |
 | About tab, docs page, long read | Document | `references/pages.md` §5 and dashboards.md §2 (About) |
 
 All modes share one palette, one type pair (Inter + IBM Plex Mono), the hard rules, the noise budget and
@@ -100,6 +101,8 @@ not use slide sizes, a landing page does not borrow console density.
 | `references/pages.md` | landing, pricing, waitlist and docs pages: section order, hero, proof, copy rules, what never ships |
 | `references/sources.md` | the reference passes (2026-11): what each reference gave and where it lives; Process Atlas applied example; pulling references from X; read before inventing a new pattern |
 | `references/slides.md` | slides mode: where decks go (Slides artifact type), 25-word slide budget, 5-size type scale, 11 slide kinds, motion, checks |
+| `references/print.md` | print mode: one-page report memo as PDF (Letter page, memo structure, numbered sections, IBCS/Few notation, one-page and overflow checks) |
+| `assets/magic-print.css` | print layer, load after `magic-plain.css`: Letter page, pt spacing scale, numbered sections, scorecard with bullet graphs, fixed-layout tables, week strip |
 | `assets/magic-deck.css` | publish as `project/deck.css` in a Slides artifact: tokens, type scale, index, hero number, KPI strip, cards, pills, table, meters, footer, rise motion |
 | `references/tokens.md` | every color token light↔dark with contrast ratios, tag tones, radii, spacing, shadows, easings, type scale, fonts, install steps |
 | `references/components.md` | class recipes + TSX for shell, sidebar, header, table, outline grid, filter menu, tags, badges, segment bar, sparkline, command, overlays, tabs, buttons, inputs, cards; Radix → Base UI mapping |
